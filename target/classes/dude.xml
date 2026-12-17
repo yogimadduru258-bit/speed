@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="d6ef5b2c-f99f-47e9-9628-2a08d6a3b729" >
+		<http:listener-connection host="0.0.0.0" port="8085" />
+	</http:listener-config>
+	<flow name="dudeFlow" doc:id="50d4c4b2-ca49-447a-94fb-826644bd8cd0" >
+		<http:listener doc:name="Listener" doc:id="f8cda386-6127-4afa-8c76-04594c7a0765" config-ref="HTTP_Listener_config" path="/dud"/>
+		<logger level="INFO" doc:name="Logger" doc:id="cb5dba43-8de0-4f3a-bb2a-ccae928f23a2" />
+		<ee:transform doc:name="Transform Message" doc:id="36de903b-2008-4a81-a438-d763f1e61aee" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"msg":"iam ok in Mulesoft"
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="e3ee002a-874b-4ba1-a4eb-bf013f325369" />
+	</flow>
+</mule>
