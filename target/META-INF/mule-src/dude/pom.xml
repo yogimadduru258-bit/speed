@@ -34,23 +34,24 @@
                 <version>${mule.maven.plugin.version}</version>
                 <extensions>true</extensions>
 
-                <configuration>
-                    <classifier>mule-application</classifier>
+                		<configuration>
+			        <cloudhub2Deployment>
+			            <uri>https://anypoint.mulesoft.com</uri>
+			            <provider>MC</provider>
+			            <environment>Sandbox</environment>
+			            <businessGroupId>ed18ba63-f16b-4a9a-8298-7524c35e8763</businessGroupId>
+			            
+			            <target>${targetName}</target>
+			            <muleVersion>${app.runtime}</muleVersion>
+			            <applicationName>dude</applicationName>
+			            <replicas>1</replicas>
+			            <vCores>0.1</vCores>
 
-                    <armDeployment>
-                        <uri>https://anypoint.mulesoft.com</uri>
-
-                        <applicationName>dude</applicationName>
-                        <muleVersion>${app.runtime}</muleVersion>
-
-                        <target>Healthcare-Dev-Server</target>
-                        <targetType>server</targetType>
-                        <environment>Sandbox</environment>
 
                    <server>anypoint-exchange-v3</server>
                         <connectedAppGrantType>client_credentials</connectedAppGrantType>
                        
-                    </armDeployment>
+               </cloudhub2Deployment>
                 </configuration>
             </plugin>
 
