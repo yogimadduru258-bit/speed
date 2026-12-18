@@ -1,10 +1,12 @@
 
 pipeline {
     agent any
-environment {
-    JAVA_HOME = 'C:\\Program Files\\Java\\jdk-17'
-    PATH = "${JAVA_HOME}\\bin;${env.PATH}"
-}
+
+    environment {
+        JAVA_HOME = 'C:\\Program Files\\Java\\jdk-17'
+        PATH = "${JAVA_HOME}\\bin;${env.PATH}"
+    }
+
     stages {
 
         stage('Checkout') {
@@ -18,13 +20,13 @@ environment {
             steps {
                 echo 'Starting MuleSoft Maven Build'
 
-                bat '"C:\\Program Files\\apache-maven-3.9.15\\bin\\mvn.cmd" -s "C:\\Users\\admin\\.m2\\settings.xml" clean package'
+                bat '"C:\\Program Files\\apache-maven-3.9.15\\bin\\mvn.cmd" -s "C:\\Users\\admin\\.m2\\settings.xml" clean verify -DskipMunitTests=false -DskipTests=false'
             }
         }
 
         stage('Build Verification') {
             steps {
-                echo 'Build completed successfully'
+                echo 'Build and MUnit verification completed successfully'
 
                 archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
             }
