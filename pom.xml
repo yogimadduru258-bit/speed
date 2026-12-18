@@ -41,15 +41,15 @@
 			            <environment>Sandbox</environment>
 			            <businessGroupId>ed18ba63-f16b-4a9a-8298-7524c35e8763</businessGroupId>
 			            
-			            <target>${targetName}</target>
-			            <muleVersion>${app.runtime}</muleVersion>
+			            <target>Cloudhub-US-East-2</target>
+			            <muleVersion>4.13.2</muleVersion>
 			            <applicationName>dude</applicationName>
 			            <replicas>1</replicas>
 			            <vCores>0.1</vCores>
 
 
                    <server>anypoint-exchange-v3</server>
-                        <connectedAppGrantType>client_credentials</connectedAppGrantType>
+                       
                        
                </cloudhub2Deployment>
                 </configuration>
