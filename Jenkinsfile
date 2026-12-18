@@ -1,0 +1,40 @@
+
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo 'Checking out source code'
+                checkout scm
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Starting MuleSoft Maven Build'
+
+                bat '"C:\\Program Files\\apache-maven-3.9.15\\bin\\mvn.cmd" -s "C:\\Users\\admin\\.m2\\settings.xml" clean package'
+            }
+        }
+
+        stage('Build Verification') {
+            steps {
+                echo 'Build completed successfully'
+
+                archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Pipeline completed successfully'
+        }
+
+        failure {
+            echo 'Pipeline failed. Check Console Output'
+        }
+    }
+}
