@@ -7,7 +7,7 @@
 
     <groupId>ed18ba63-f16b-4a9a-8298-7524c35e8763</groupId>
     <artifactId>dude</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <packaging>mule-application</packaging>
     <name>dude</name>
 
